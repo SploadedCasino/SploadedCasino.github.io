@@ -10,6 +10,7 @@
     <title>Roulette</title>
     <link rel="canonical" href="https://sploadedcasino.github.io/roulette/">
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
     <meta property="og:type" content="webpage">
     <meta property="og:title" content="Roulette">
     <meta property="og:description" content="Watch the wheel spin as you win big in Roulette!">
@@ -45,16 +46,67 @@
         </ul>
     </nav>
     </header>
-    <main class="table">
-        <div id="titleContainer">
-            <h1 id="blackjackTitle">Coming Soon!</h1>
+    <main>
+        <div class="table roulette-table">
+            <div id="titleContainer">
+                <h1 id="rouletteTitle">Roulette</h1>
+                <button id="helpButton" onclick="openHelp()" aria-label="How to play">?</button>
+            </div>
+            <div id="balanceContainer">
+                <span id="playerBalance">Balance: $1,000</span>
+                <span id="playerBetAmount">Bet: $0</span>
+                <span id="highScore">High Score: $1,000</span>
+            </div>
+
+            <div class="wheel-area">
+                <div class="wheel-box"><canvas id="wheelCanvas" aria-label="Roulette wheel"></canvas></div>
+                <div id="resultBadge" role="status" aria-live="polite">Place your bets!</div>
+                <div id="history" aria-label="Recent numbers"></div>
+            </div>
+
+            <div id="message" role="status" aria-live="polite"></div>
+
+            <div class="chip-bar" aria-label="Chip value">
+                <button class="chip" data-chip="1" type="button">$1</button>
+                <button class="chip" data-chip="5" type="button">$5</button>
+                <button class="chip" data-chip="25" type="button">$25</button>
+                <button class="chip" data-chip="100" type="button">$100</button>
+                <button class="chip" data-chip="500" type="button">$500</button>
+            </div>
+
+            <div class="bet-table-wrap">
+                <div id="betTable" class="bet-table"></div>
+            </div>
+
+            <div class="actions">
+                <button id="spinButton" type="button" disabled>Spin</button>
+                <button id="undoButton" type="button" disabled>Undo</button>
+                <button id="rebetButton" type="button" disabled>Rebet</button>
+                <button id="doubleButton" type="button" disabled>Double Bets</button>
+                <button id="clearButton" type="button" class="clear-bet-button" disabled>Clear Bets</button>
+            </div>
+            <p class="small-note">Fake money only. Real gambling can be addictive &mdash; please don't gamble real money.</p>
         </div>
-        <!-- Roulette game content will go here -->
-        <button onclick="window.location.href = '../'">Back to Home</button>
     </main>
+    <div id="helpModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeHelpModal()">&times;</span>
+            <h2>How to Play Roulette</h2>
+            <p>This is European roulette: 37 pockets, numbered 0 to 36, with a single green 0. Pick a chip, click the table to place bets (you can bet on as many spots as you like), then press Spin.</p>
+            <h3>Payouts</h3>
+            <ul>
+                <li><b>Single number:</b> pays 35 to 1</li>
+                <li><b>Dozens</b> (1st/2nd/3rd 12) and <b>Columns</b> (2:1): pay 2 to 1</li>
+                <li><b>Red/Black, Odd/Even, 1-18/19-36:</b> pay 1 to 1</li>
+            </ul>
+            <p>When the ball lands on 0, all outside bets lose. Clicking a spot again adds another chip. Use Undo to take back your last chip, Rebet to repeat your last round, or Double Bets to double everything on the table.</p>
+        </div>
+    </div>
     <footer>
         <p>© 2025 SploadedBoi Casino Games. All rights reserved. (Not Actually)</p>
     </footer>
+    <div id="overlay" style="display: none;"></div>
     <script src="../script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
