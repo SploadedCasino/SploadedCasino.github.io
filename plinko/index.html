@@ -10,6 +10,7 @@
     <title>Plinko</title>
     <link rel="canonical" href="https://sploadedcasino.github.io/plinko/">
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
     <meta property="og:type" content="webpage">
     <meta property="og:title" content="Plinko">
     <meta property="og:description" content="Watch the balls drop as you win big in Plinko!">
@@ -45,16 +46,81 @@
         </ul>
     </nav>
     </header>
-    <main class="table">
-        <div id="titleContainer">
-            <h1 id="blackjackTitle">Coming Soon!</h1>
+    <main>
+        <div class="table plinko-table">
+            <div id="titleContainer">
+                <h1 id="plinkoTitle">Plinko</h1>
+                <button id="helpButton" onclick="openHelp()" aria-label="How to play">?</button>
+            </div>
+            <div id="balanceContainer">
+                <span id="playerBalance">Balance: $1,000</span>
+                <span id="playerBetAmount">Bet: $10</span>
+                <span id="highScore">High Score: $1,000</span>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label for="betInput">Bet per ball</label>
+                    <div class="bet-row">
+                        <button id="halfBet" type="button">&frac12;</button>
+                        <input id="betInput" type="number" min="1" step="1" value="10" inputmode="numeric">
+                        <button id="doubleBet" type="button">2&times;</button>
+                        <button id="maxBet" type="button">Max</button>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Rows</label>
+                    <div class="seg">
+                        <button type="button" data-rows="8">8</button>
+                        <button type="button" data-rows="12">12</button>
+                        <button type="button" data-rows="16">16</button>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Risk</label>
+                    <div class="seg">
+                        <button type="button" data-risk="low">Low</button>
+                        <button type="button" data-risk="med">Medium</button>
+                        <button type="button" data-risk="high">High</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="dropButton" type="button">Drop Ball</button>
+                <button id="autoButton" type="button">Auto: Off</button>
+            </div>
+
+            <div class="board-wrap">
+                <canvas id="plinkoCanvas" aria-label="Plinko board"></canvas>
+            </div>
+
+            <div id="message" role="status" aria-live="polite"></div>
+            <div id="history" aria-label="Recent results"></div>
+            <p class="small-note" id="rtp"></p>
+            <p class="small-note">Fake money only. Real gambling can be addictive &mdash; please don't gamble real money.</p>
         </div>
-        <!-- Plinko game content will go here -->
-        <button onclick="window.location.href = '../'">Back to Home</button>
     </main>
+    <div id="helpModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeHelpModal()">&times;</span>
+            <h2>How to Play Plinko</h2>
+            <p>Pick a bet and drop a ball from the top. It bounces left or right off every peg and lands in a slot at the bottom. Your payout is your bet times the slot's multiplier.</p>
+            <h3>Options</h3>
+            <ul>
+                <li><b>Rows:</b> more rows means more pegs and more extreme multipliers.</li>
+                <li><b>Risk:</b> low risk has smaller, steadier payouts; high risk pays big in the corners but mostly less than your bet in the middle.</li>
+                <li><b>Auto:</b> keeps dropping balls for you until you turn it off or run out of money.</li>
+                <li>You can drop several balls at once. Rows and risk are locked while balls are falling.</li>
+            </ul>
+            <p>Every peg is a fair 50/50 left or right, so the middle slots are hit most often. The return-to-player shown under the board is the average payout for the current setup.</p>
+        </div>
+    </div>
     <footer>
         <p>© 2025 SploadedBoi Casino Games. All rights reserved. (Not Actually)</p>
     </footer>
+    <div id="overlay" style="display: none;"></div>
     <script src="../script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
